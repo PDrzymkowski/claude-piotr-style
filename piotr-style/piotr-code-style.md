@@ -58,7 +58,7 @@ Class and module docstrings follow the same rule: they describe what the thing i
 
 - A commit message is the subject line and the attribution line. Nothing else, no body.
 - Subject in the imperative, capitalised, no full stop, under roughly 70 characters after the prefix.
-- The subject says what the change makes the code do, in the project's own words, not the names of the files it touches. "Stop acking worker tasks when Redis cannot answer the lock", not "Update worker.py".
+- The subject says what the change makes the code do, in the project's own words, not the names of the files it touches. "Stop retrying a payment when the provider rejects the card", not "Update payments.py".
 - Cosmetics - docstring, `@define`, formatting - fold into the commit that introduced that line.
 - A behaviour change gets its own commit on top.
 - A commit does not promise more than it actually does.

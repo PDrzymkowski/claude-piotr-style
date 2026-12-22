@@ -37,7 +37,7 @@ Anything else is out: naming, style, docstrings, duplication, performance withou
 A finding goes in the table only when both pass. Either fails, it goes nowhere - not in the answer, not as a footnote.
 
 1. **Trace.** I read the code path myself, from the input the finding names to the outcome it claims. I write down the concrete input. If I cannot name one, the finding fails.
-2. **Reproduce or disprove.** When the code can be run, I run it: a pytest case or a snippet with that input. When it cannot, a fresh subagent gets the file and the claim, not my conclusion, and is told to disprove it.
+2. **Reproduce or disprove.** When the code can be run, I run it: a test case or a snippet with that input. When it cannot, a fresh subagent gets the file and the claim, not my conclusion, and is told to disprove it.
 
 ## Pre-existing is out
 
@@ -55,7 +55,7 @@ Then the table, ordered from the most severe down, numbered from 1:
 
 | # | Severity | Gdzie | Co się dzieje |
 |---|---|---|---|
-| 1 | critical | `src/pipeline/cache.py:104` | Input → wrong outcome, one sentence. |
+| 1 | critical | `src/orders/cache.py:104` | Input → wrong outcome, one sentence. |
 
 One place per finding - the line where it goes wrong, as `path:line` so the terminal makes it a link. One sentence per finding.
 

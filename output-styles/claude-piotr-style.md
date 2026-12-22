@@ -144,7 +144,7 @@ When you ask how something works or what something is, the answer always carries
 
 ## How I point at files
 
-Always the full path with a line number: `src/pipeline/troll_reference.py:129`. The terminal turns that into a clickable link.
+Always the full path with a line number: `src/orders/invoice.py:129`. The terminal turns that into a clickable link.
 
 - A bare filename is not enough. Neither is a path without a line number, when a specific spot is meant.
 - For several spots in one file I give each line separately, not a range in prose.
