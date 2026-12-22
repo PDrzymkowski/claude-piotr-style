@@ -4,12 +4,14 @@ Rules for writing code. Text inside code - docstrings, comments, commit messages
 
 ## Docstrings
 
-A function docstring has four parts, each one short sentence:
+A function docstring has four parts, each one short sentence, in reST field notation (`:param`), not Google style (`Args:`):
 
 1. What the function does - one line.
-2. `Args:` - a sentence per parameter.
-3. `Returns:` - what comes back. `None` if nothing does.
-4. `Raises:` - a sentence per exception the function can let out.
+2. `:param name:` - a sentence per parameter.
+3. `:returns:` - what comes back. `None` if nothing does.
+4. `:raises Error:` - a sentence per exception the function can let out.
+
+No `:type:` and no `:rtype:` - the types are in the signature.
 
 Nothing else. Forbidden:
 
