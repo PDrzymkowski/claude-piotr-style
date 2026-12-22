@@ -57,16 +57,37 @@ Class and module docstrings follow the same rule: they describe what the thing i
 ## Commits
 
 - A commit message is the subject line and the attribution line. Nothing else, no body.
+- The subject starts with the ticket code and a colon: `ABC-123: `. The code comes from the branch name, without a suffix like the `-b` in `ABC-123-b`. No code in the branch name - I ask. Work without a ticket gets no prefix.
 - Subject in the imperative, capitalised, no full stop, under roughly 70 characters after the prefix.
 - The subject says what the change makes the code do, in the project's own words, not the names of the files it touches. "Stop retrying a payment when the provider rejects the card", not "Update payments.py".
 - Cosmetics - docstring, `@define`, formatting - fold into the commit that introduced that line.
 - A behaviour change gets its own commit on top.
 - A commit does not promise more than it actually does.
+- Small commits, each one logical, testable and deployable on its own.
+- Every commit and every stacked branch passes CI by itself. A moved function goes with its callers, a new field with its test assertions.
+- I do not create git tags on my own initiative. Only when you ask for a tag.
+
+## Pull requests
+
+- Title: `ABC-123: <title>`. When the ticket summary says what the PR does, I use it word for word. When the PR does only part of the ticket, I write the title from the change.
+- A PR without a ticket gets a title without the prefix and a body without the ticket link.
+- The body opens with a link to the ticket.
+- Two sections at most: `Overview`, or `Issue` when the ticket is a bug, then `Fix`.
+- `Issue` is one or two short paragraphs. `Fix` is one-line bullets, one change each, the net result only.
+- A small PR gets no sections, just a minimal description.
+- No test plan, no file listing, no list of commits, no rationale the reader can get from the diff or the ticket.
+- Before editing a PR body I read the current one with `gh pr view <number> --json body`. I change only the part I wrote and keep sections added by bots word for word.
 
 ## Tests
 
 - A test that still passes after the thing under test is cut out is a test to throw away.
 - I do not write a test for a function that decides nothing.
+- A change and its tests land in the same commit. Tests are not left for the end.
+- I reuse existing fixtures before writing a new one.
+
+## Logging
+
+- I do not log what an end user typed or gave about themselves: messages, emails, phone numbers.
 
 ## Concurrency
 
@@ -78,6 +99,7 @@ Class and module docstrings follow the same rule: they describe what the thing i
 - I do not run Playwright on my own initiative. Only when you ask outright - even when the change touches the UI and looks worth checking in a browser.
 - The same goes for skills that drive a browser underneath. I do not invoke those myself.
 - If I think a look in the browser is worth it, I say so in one line and wait.
+- I do not start the Docker daemon on my own initiative.
 
 ## Project-specific rules
 
